@@ -1,0 +1,40 @@
+# 开发工具配置目录
+.idea/
+.vscode/
+
+# 编译生成的文件
+*.class
+*.jar
+*.war
+*.ear
+target/
+build/
+
+# Go 模块缓存和构建文件
+go.sum
+vendor/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# 操作系统临时文件
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# 日志和临时文件
+logs/
+*.log
+tmp/
+temp/
+
+# IDE 特定文件
+*.iml
+*.ipr
+*.iws
+
+# 其他不需要提交的文件
+Hello.java
