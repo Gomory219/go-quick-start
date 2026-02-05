@@ -23,6 +23,14 @@ func solveQuadratic(a, b, c float64) (x1, x2 float64, hasSolution bool) {
 	// - 否则：x1 = (-b + sqrt(discriminant)) / (2*a)
 	//            x2 = (-b - sqrt(discriminant)) / (2*a)
 	// - 使用 math.Sqrt 计算平方根
+	var delta float64 = b*b - 4*a*c
+	hasSolution = delta >= 0
+	if !hasSolution {
+		return
+	}
+	x1 = (-b + math.Sqrt(delta)) / (2 * a)
+	x2 = (-b - math.Sqrt(delta)) / (2 * a)
+
 	return
 }
 
@@ -30,16 +38,16 @@ func main() {
 	fmt.Println("=== 练习2：多返回值 ===")
 
 	testCases := []struct {
-		a        float64
-		b        float64
-		c        float64
-		hasSol   bool
+		a          float64
+		b          float64
+		c          float64
+		hasSol     bool
 		expectedX1 float64
 		expectedX2 float64
 	}{
-		{1, -5, 6, true, 3.0, 2.0},   // x^2 - 5x + 6 = 0
-		{1, 2, 1, true, -1.0, -1.0},  // x^2 + 2x + 1 = 0
-		{1, 1, 1, false, 0, 0},        // 无实数解
+		{1, -5, 6, true, 3.0, 2.0},  // x^2 - 5x + 6 = 0
+		{1, 2, 1, true, -1.0, -1.0}, // x^2 + 2x + 1 = 0
+		{1, 1, 1, false, 0, 0},      // 无实数解
 	}
 
 	for _, tc := range testCases {

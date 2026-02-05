@@ -24,7 +24,7 @@ func demonstrateEmbedding() {
 		Engine: Engine{Power: 150},
 		Brand:  "Toyota",
 	}
-	car.Start()  // 直接调用嵌入的 Engine.Start()
+	car.Start() // 直接调用嵌入的 Engine.Start()
 	fmt.Printf("汽车品牌: %s, 功率: %d\n", car.Brand, car.Power)
 
 	// 对比 Java：
@@ -47,7 +47,7 @@ func (e Engine) Start() {
 
 // Car 汽车结构体（嵌入 Engine）
 type Car struct {
-	Engine  // 嵌入：Car 可以直接访问 Engine 的字段和方法
+	Engine // 嵌入：Car 可以直接访问 Engine 的字段和方法
 	Brand  string
 }
 
@@ -63,10 +63,10 @@ func demonstrateComposition() {
 	// Dog 组合 Animal
 	dog := Dog{
 		Animal: Animal{Name: "Dog"},
-		Breed: "Golden Retriever",
+		Breed:  "Golden Retriever",
 	}
 	dog.Speak()        // 调用自己的方法
-	dog.Animal.Speak()  // 显式调用嵌入的方法
+	dog.Animal.Speak() // 显式调用嵌入的方法
 
 	// 组合的优势：
 	// 1. 可以选择性组合
@@ -86,7 +86,7 @@ func (a Animal) Speak() {
 
 // Dog 狗结构体（组合 Animal）
 type Dog struct {
-	Animal  // 嵌入 Animal
+	Animal // 嵌入 Animal
 	Breed  string
 }
 
@@ -106,7 +106,7 @@ func demonstrateOverride() {
 
 	// 派生类重写方法
 	circle := Circle{
-		Shape: Shape{Name: "Circle"},
+		Shape:  Shape{Name: "Circle"},
 		Radius: 5,
 	}
 	fmt.Printf("面积: %.2f\n", circle.Area())
@@ -161,5 +161,5 @@ type AuthHandler struct {
 
 func (h AuthHandler) Handle() {
 	fmt.Printf("认证处理: %s (Token: %s)\n", h.Path, h.Token)
-	h.Handler.Handle()  // 调用基础处理
+	h.Handler.Handle() // 调用基础处理
 }

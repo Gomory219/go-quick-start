@@ -15,25 +15,28 @@ import "fmt"
 // TODO: 定义 Rectangle 结构体
 type Rectangle struct {
 	// 在这里定义字段
+	Width, Height float64
 }
 
 // TODO: 实现 Area 方法
 // 提示：不需要修改原值，应该用值接收者还是指针接收者？
 func (r Rectangle) Area() float64 {
 	// 在这里实现
-	return 0
+	return r.Height * r.Width
 }
 
 // TODO: 实现 Perimeter 方法
 func (r Rectangle) Perimeter() float64 {
 	// 在这里实现
-	return 0
+	return 2 * (r.Height + r.Width)
 }
 
 // TODO: 实现 Scale 方法
 // 提示：需要修改原值，应该用值接收者还是指针接收者？
 func (r *Rectangle) Scale(factor float64) {
 	// 在这里实现
+	r.Height *= factor
+	r.Width *= factor
 }
 
 func main() {

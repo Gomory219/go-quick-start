@@ -63,7 +63,7 @@ func divideWithCheck(a, b float64) (result float64) {
 		return
 	}
 	result = a / b
-	return  // 裸返回，返回 result
+	return // 裸返回，返回 result
 }
 
 // demonstrateDeferWithNamed 演示 defer 中使用命名返回值
@@ -89,9 +89,9 @@ func demonstrateDeferWithNamed() {
 func incrementWithDefer(x int) (result int) {
 	result = x
 	defer func() {
-		result++  // defer 中修改返回值
+		result++ // defer 中修改返回值
 	}()
-	return result  // 返回时 result 还是 x，但 defer 执行后会变成 x+1
+	return result // 返回时 result 还是 x，但 defer 执行后会变成 x+1
 }
 
 // measureTime 测量函数执行时间
@@ -99,7 +99,7 @@ func measureTime(fn func()) (duration int64) {
 	// 简化版本，实际应该用 time 包
 	defer func() {
 		// 这里可以记录结束时间并计算差值
-		duration = 100  // 模拟值
+		duration = 100 // 模拟值
 	}()
 	fn()
 	return

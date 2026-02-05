@@ -23,7 +23,14 @@ func parseAndValidate(input string, min, max int) (int, error) {
 	// - 检查解析错误
 	// - 检查范围：value < min || value > max
 	// - 使用 fmt.Errorf("消息: %v", err) 包装错误
-	return 0, nil
+	num, err := strconv.Atoi(input)
+	if err != nil {
+		err = fmt.Errorf("消息: %v", err)
+	}
+	if num > max || num < min {
+		err = fmt.Errorf("超出范围")
+	}
+	return num, err
 }
 
 func main() {
@@ -49,15 +56,15 @@ func main() {
 
 		if tc.hasError {
 			if err == nil {
-					status = "❌"
+				status = "❌"
 			} else {
-					fmt.Printf("   错误: %v\n", err)
+				fmt.Printf("   错误: %v\n", err)
 			}
 		} else {
 			if err != nil {
-					status = "❌"
+				status = "❌"
 			} else if result != tc.expected {
-					status = "❌"
+				status = "❌"
 			}
 		}
 

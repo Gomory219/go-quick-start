@@ -16,7 +16,7 @@ import (
 // 4. 返回执行时间
 
 // TODO: 实现 measureExecution 函数
-func measureExecution(fn func()) time.Duration {
+func measureExecution(fn func()) (duration time.Duration) {
 	// 在这里实现你的代码
 	// 提示：
 	// - 使用 time.Now() 记录开始时间
@@ -24,7 +24,13 @@ func measureExecution(fn func()) time.Duration {
 	// - 使用命名返回值存储 duration
 	// - 调用 fn()
 	// - 返回时间差：end.Sub(start)
-	return 0
+	begin := time.Now()
+	defer func() {
+		end := time.Now()
+		duration = end.Sub(begin)
+	}()
+	fn()
+	return duration
 }
 
 func main() {

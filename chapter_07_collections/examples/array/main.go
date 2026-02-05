@@ -42,11 +42,11 @@ func demonstrateArrayValueType() {
 	fmt.Println("\n--- 数组是值类型 ---")
 
 	arr1 := [3]int{1, 2, 3}
-	arr2 := arr1  // 复制整个数组
+	arr2 := arr1 // 复制整个数组
 	arr2[0] = 99
 
-	fmt.Printf("arr1: %v\n", arr1)  // [1 2 3]
-	fmt.Printf("arr2: %v\n", arr2)  // [99 2 3]
+	fmt.Printf("arr1: %v\n", arr1) // [1 2 3]
+	fmt.Printf("arr2: %v\n", arr2) // [99 2 3]
 
 	// 对比 Java：
 	// Java 的数组是引用类型，赋值是引用复制

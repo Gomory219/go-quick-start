@@ -113,7 +113,7 @@ func demonstrateMapIteration() {
 func demonstrateNilMap() {
 	fmt.Println("\n--- nil map ---")
 
-	var m map[string]int  // nil map
+	var m map[string]int // nil map
 
 	// ✅ 可以读取（返回零值）
 	value := m["key"]

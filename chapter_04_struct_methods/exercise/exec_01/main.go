@@ -18,19 +18,28 @@ import "fmt"
 // TODO: 定义 Book 结构体
 type Book struct {
 	// 在这里定义字段
+	Title  string
+	Author string
+	Pages  int
+	Price  float64
 }
 
 // TODO: 实现 NewBook 工厂函数
 func NewBook(title, author string, pages int, price float64) *Book {
 	// 在这里实现
-	return nil
+	return &Book{
+		Title:  title,
+		Author: author,
+		Pages:  pages,
+		Price:  price,
+	}
 }
 
 // TODO: 实现 String 方法
 func (b *Book) String() string {
 	// 在这里实现
 	// 返回格式：书名 - 作者 (页数页, ¥价格)
-	return ""
+	return fmt.Sprintf("%s - %s (%d页, ¥%.2f)", b.Title, b.Author, b.Pages, b.Price)
 }
 
 func main() {

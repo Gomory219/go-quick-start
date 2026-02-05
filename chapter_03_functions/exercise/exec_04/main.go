@@ -19,6 +19,9 @@ func withLock(operation func()) {
 	// - defer 打印"释放锁"
 	// - 调用 operation()
 	// - defer 确保即使 panic 也执行
+	fmt.Println("加锁")
+	defer fmt.Println("释放锁")
+	operation()
 }
 
 func main() {

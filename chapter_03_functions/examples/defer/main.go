@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	"os"
 )
 
 func main() {
@@ -181,10 +180,10 @@ func demonstrateDeferValueCapture() {
 
 	// ⚠️ 注意：defer 的参数在声明时求值
 	i := 0
-	defer fmt.Println("defer 1: i =", i)  // i 的值是 0
+	defer fmt.Println("defer 1: i =", i) // i 的值是 0
 
 	i = 1
-	defer fmt.Println("defer 2: i =", i)  // i 的值是 1
+	defer fmt.Println("defer 2: i =", i) // i 的值是 1
 
 	// 输出：
 	// defer 2: i = 1
@@ -193,7 +192,7 @@ func demonstrateDeferValueCapture() {
 	// ✅ 正确：使用闭包捕获最新值
 	j := 0
 	defer func() {
-		fmt.Println("defer 闭包: j =", j)  // 闭包捕获，值是 1
+		fmt.Println("defer 闭包: j =", j) // 闭包捕获，值是 1
 	}()
 	j = 1
 

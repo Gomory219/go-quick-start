@@ -1,6 +1,9 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"strings"
+)
 
 // 练习2：Map 操作
 
@@ -15,21 +18,35 @@ import "fmt"
 func countWords(text string) map[string]int {
 	// 在这里实现
 	// 提示：使用 strings.Fields 分割字符串
-	return nil
+	m := make(map[string]int)
+	var words []string = strings.Fields(text)
+
+	for _, word := range words {
+		m[word] += 1
+	}
+
+	return m
 }
 
 // TODO: 实现 mergeMaps 函数
 func mergeMaps(m1, m2 map[string]int) map[string]int {
 	// 在这里实现
 	// 提示：遍历 m2，合并到 m1
-	return nil
+	for key, value := range m2 {
+		m1[key] += value
+	}
+	return m1
 }
 
 // TODO: 实现 getKeys 函数
 func getKeys(m map[string]int) []string {
 	// 在这里实现
 	// 提示：使用 range 遍历，收集键
-	return nil
+	result := make([]string, 0, len(m))
+	for key, _ := range m {
+		result = append(result, key)
+	}
+	return result
 }
 
 func main() {

@@ -48,14 +48,14 @@ func demonstrateNilSlice() {
 	var s []int
 	fmt.Printf("nil slice: %v\n", s)
 
-	// nil slice 可以 append
-	s = append(s, 1, 2, 3)
-	fmt.Printf("append 后: %v\n", s)
-
 	// nil slice 可以 range（不执行）
 	for i, v := range s {
 		fmt.Printf("  [%d] = %d\n", i, v)
 	}
+
+	// nil slice 可以 append
+	s = append(s, 1, 2, 3)
+	fmt.Printf("append 后: %v\n", s)
 }
 
 // demonstrateEmptySlice 演示 empty slice
@@ -82,7 +82,7 @@ func demonstrateEmptySlice() {
 // findUsers 查找用户（演示返回值）
 func findUsers(query string) []string {
 	if query == "" {
-		return nil  // 返回 nil 表示未找到
+		return nil // 返回 nil 表示未找到  ？？ 应该是查找有问题
 	}
-	return []string{}  // 返回 empty 表示已查找但无结果
+	return []string{} // 返回 empty 表示已查找但无结果
 }

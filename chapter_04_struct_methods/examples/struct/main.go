@@ -39,7 +39,7 @@ func demonstrateBasicStruct() {
 	user3 := User{
 		Name: "Charlie",
 	}
-	fmt.Printf("用户3: %+v\n", user3)  // ID=0, Email=""
+	fmt.Printf("用户3: %+v\n", user3) // ID=0, Email=""
 
 	// 对比 Java：
 	// Java 需要构造函数：
@@ -55,16 +55,16 @@ func demonstrateStructInitialization() {
 	fmt.Println("\n--- 结构体初始化 ---")
 
 	type Point struct {
-		X, Y int  // 相同类型可以合并
+		X, Y int // 相同类型可以合并
 	}
 
 	// 零值初始化
 	var p1 Point
-	fmt.Printf("零值 Point: %+v\n", p1)  // {X:0, Y:0}
+	fmt.Printf("零值 Point: %+v\n", p1) // {X:0, Y:0}
 
 	// 使用 new（返回指针）
 	p2 := new(Point)
-	fmt.Printf("new(Point): %+v\n", p2)  // &{X:0, Y:0}
+	fmt.Printf("new(Point): %+v\n", p2) // &{X:0, Y:0}
 
 	// 工厂函数模式（推荐）
 	p3 := NewPoint(10, 20)
@@ -85,7 +85,6 @@ type Point struct {
 // 匿名结构体用于临时数据结构，不需要类型名
 func demonstrateAnonymousStruct() {
 	fmt.Println("\n--- 匿名结构体 ---")
-
 	// 定义并初始化匿名结构体
 	config := struct {
 		Host string
@@ -115,13 +114,13 @@ func demonstrateNestedStruct() {
 
 	type Address struct {
 		Street string
-		City  string
+		City   string
 	}
 
 	type Person struct {
 		Name    string
 		Age     int
-		Address Address  // 嵌套结构体
+		Address Address // 嵌套结构体
 	}
 
 	person := Person{

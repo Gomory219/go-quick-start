@@ -17,56 +17,71 @@ import "fmt"
 // TODO: 定义 Vehicle 结构体
 type Vehicle struct {
 	// 在这里定义字段
+	Brand string
+	Speed int
 }
 
 // TODO: 实现 Vehicle 的方法
 func (v Vehicle) Start() {
 	// 在这里实现
+	v.Speed = 100
+	fmt.Printf("%s车启动了 速度是%d\n", v.Brand, v.Speed)
 }
 
 func (v Vehicle) Stop() {
 	// 在这里实现
+	v.Speed = 0
+	fmt.Printf("%s车启动了 速度是%d\n", v.Brand, v.Speed)
 }
 
 // TODO: 定义 ElectricEngine 结构体
 type ElectricEngine struct {
 	// 在这里定义字段
+	BatteryLevel int
 }
 
 // TODO: 实现 ElectricEngine 的方法
-func (e ElectricEngine) Charge() {
+func (e *ElectricEngine) Charge() {
 	// 在这里实现（增加电池电量）
+	e.BatteryLevel = 100
+	fmt.Println("充电了")
 }
 
 func (e ElectricEngine) GetBatteryLevel() int {
 	// 在这里实现
-	return 0
+	return e.BatteryLevel
 }
 
 // TODO: 定义 ElectricCar 结构体（组合 Vehicle 和 ElectricEngine）
 type ElectricCar struct {
 	// 在这里组合 Vehicle 和 ElectricEngine
+	Vehicle
+	ElectricEngine
 }
 
 // TODO: 重写 Start 方法
 // 提示：如果电池电量 < 20，打印"电量不足，无法启动"，否则调用 Vehicle.Start()
 func (ec ElectricCar) Start() {
 	// 在这里实现
+	if ec.BatteryLevel < 20 {
+		fmt.Printf("电量不足，无法启动")
+	}
+	ec.Vehicle.Start()
 }
 
 func main() {
 	fmt.Println("=== 练习4：组合模式 ===")
 
 	car := ElectricCar{
-		Vehicle: Vehicle{Brand: "Tesla", Speed: 0},
+		Vehicle:        Vehicle{Brand: "Tesla", Speed: 0},
 		ElectricEngine: ElectricEngine{BatteryLevel: 15},
 	}
 
 	fmt.Printf("电池电量: %d%%\n", car.GetBatteryLevel())
-	car.Start()  // 应该提示电量不足
+	car.Start() // 应该提示电量不足
 
 	car.Charge()
 	car.Charge()
 	fmt.Printf("充电后电量: %d%%\n", car.GetBatteryLevel())
-	car.Start()  // 应该可以启动
+	car.Start() // 应该可以启动
 }

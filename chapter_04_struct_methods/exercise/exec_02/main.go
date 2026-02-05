@@ -16,10 +16,12 @@ import "fmt"
 // TODO: 定义 Account 结构体
 type Account struct {
 	// 在这里定义字段
+	balance float64
 }
 
 // TODO: 实现 Deposit 方法
 func (a *Account) Deposit(amount float64) {
+	a.balance += amount
 	// 在这里实现
 }
 
@@ -27,13 +29,17 @@ func (a *Account) Deposit(amount float64) {
 func (a *Account) Withdraw(amount float64) error {
 	// 在这里实现
 	// 提示：余额不足返回 fmt.Errorf("余额不足")
+	if a.balance < amount {
+		return fmt.Errorf("余额不足")
+	}
+	a.balance -= amount
 	return nil
 }
 
 // TODO: 实现 Balance 方法
 func (a *Account) Balance() float64 {
 	// 在这里实现
-	return 0
+	return a.balance
 }
 
 func main() {

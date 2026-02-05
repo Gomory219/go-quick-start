@@ -18,23 +18,41 @@ import "fmt"
 // TODO: 定义 Item 结构体
 type Item struct {
 	// 在这里定义字段
+	Name     string
+	Price    float64
+	Quantity int
 }
 
 // TODO: 定义 ShoppingCart 结构体
 type ShoppingCart struct {
 	// 在这里定义字段
+	Items []Item
 }
 
 // TODO: 实现 AddItem 方法
 func (sc *ShoppingCart) AddItem(item Item) {
 	// 在这里实现
 	// 提示：如果商品已存在，增加数量；否则添加新商品
+	sc.Items = append(sc.Items, item)
 }
 
 // TODO: 实现 RemoveItem 方法
 func (sc *ShoppingCart) RemoveItem(name string) error {
 	// 在这里实现
 	// 提示：查找商品，如果不存在返回错误
+	result := sc.Items[:0]
+	flag := true
+	for _, value := range sc.Items {
+		if value.Name != name {
+			result = append(result, value)
+		} else {
+			flag = false
+		}
+	}
+	sc.Items = result
+	if flag {
+		return fmt.Errorf("未找到该商品")
+	}
 	return nil
 }
 
@@ -42,12 +60,17 @@ func (sc *ShoppingCart) RemoveItem(name string) error {
 func (sc ShoppingCart) Total() float64 {
 	// 在这里实现
 	// 提示：遍历 Items，计算总价 = price * quantity
-	return 0
+	var total float64
+	for _, value := range sc.Items {
+		total += value.Price * float64(value.Quantity)
+	}
+	return total
 }
 
 // TODO: 实现 Clear 方法
 func (sc *ShoppingCart) Clear() {
 	// 在这里实现
+	sc.Items = []Item{}
 }
 
 func main() {
@@ -57,7 +80,7 @@ func main() {
 
 	cart.AddItem(Item{Name: "苹果", Price: 5.0, Quantity: 2})
 	cart.AddItem(Item{Name: "香蕉", Price: 3.0, Quantity: 3})
-	cart.AddItem(Item{Name: "苹果", Price: 5.0, Quantity: 1})  // 增加数量
+	cart.AddItem(Item{Name: "苹果", Price: 5.0, Quantity: 1}) // 增加数量
 
 	fmt.Printf("购物车总价: ¥%.2f\n", cart.Total())
 
