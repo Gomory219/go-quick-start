@@ -43,7 +43,7 @@ func getKeys(m map[string]int) []string {
 	// 在这里实现
 	// 提示：使用 range 遍历，收集键
 	result := make([]string, 0, len(m))
-	for key, _ := range m {
+	for key := range m {
 		result = append(result, key)
 	}
 	return result

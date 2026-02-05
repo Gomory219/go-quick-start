@@ -10,40 +10,6 @@ func main() {
 	demonstrateMultipleImplementations()
 }
 
-// demonstrateBasicInterface 演示基本接口定义
-// Go 的接口只定义方法签名，不包含实现
-func demonstrateBasicInterface() {
-	fmt.Println("\n--- 基本接口定义 ---")
-
-	// 定义接口
-	type Writer interface {
-		Write([]byte) (int, error)
-	}
-
-	// 实现接口（隐式，不需要显式声明）
-	type File struct {
-		name string
-	}
-
-	func (f *File) Write(data []byte) (int, error) {
-		fmt.Printf("写入文件 %s: %s\n", f.name, string(data))
-		return len(data), nil
-	}
-
-	// 使用接口
-	var w Writer = &File{name: "test.txt"}
-	w.Write([]byte("Hello, Go!"))
-
-	// 对比 Java：
-	// interface Writer {
-	//     int write(byte[] data);
-	// }
-	// class File implements Writer {
-	//     @Override
-	//     public int write(byte[] data) { ... }
-	// }
-}
-
 // Writer 接口定义
 type Writer interface {
 	Write([]byte) (int, error)
@@ -57,6 +23,25 @@ type File struct {
 func (f *File) Write(data []byte) (int, error) {
 	fmt.Printf("写入文件 %s: %s\n", f.name, string(data))
 	return len(data), nil
+}
+
+// demonstrateBasicInterface 演示基本接口定义
+// Go 的接口只定义方法签名，不包含实现
+func demonstrateBasicInterface() {
+	fmt.Println("\n--- 基本接口定义 ---")
+
+	// 使用接口
+	var w Writer = &File{name: "test.txt"}
+	w.Write([]byte("Hello, Go!"))
+
+	// 对比 Java：
+	// interface Writer {
+	//     int write(byte[] data);
+	// }
+	// class File implements Writer {
+	//     @Override
+	//     public int write(byte[] data) { ... }
+	// }
 }
 
 // demonstrateInterfaceUsage 演示接口的使用
