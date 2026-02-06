@@ -16,67 +16,81 @@ import "fmt"
 // TODO: 定义 Storage 接口
 type Storage interface {
 	// 在这里定义方法
+	Save(string, []byte) error
+	Load(string) ([]byte, error)
 }
 
 // TODO: 实现 MemoryStorage
 type MemoryStorage struct {
 	// 在这里定义字段（使用 map[string][]byte）
+	Content map[string][]byte
 }
 
 func NewMemoryStorage() *MemoryStorage {
 	// 在这里实现
-	return nil
+	return &MemoryStorage{
+		Content: make(map[string][]byte),
+	}
 }
 
 func (m *MemoryStorage) Save(key string, data []byte) error {
 	// 在这里实现
+	m.Content[key] = data
 	return nil
 }
 
 func (m *MemoryStorage) Load(key string) ([]byte, error) {
 	// 在这里实现
-	return nil, nil
+	return m.Content[key], nil
 }
 
 // TODO: 实现 FileStorage（模拟）
 type FileStorage struct {
 	// 在这里定义字段
+	path string
 }
 
 func NewFileStorage(path string) *FileStorage {
 	// 在这里实现
-	return nil
+	return &FileStorage{
+		path: path,
+	}
 }
 
 func (f *FileStorage) Save(key string, data []byte) error {
 	// 在这里实现（模拟：打印保存信息）
+	fmt.Println("保存到文件成功")
 	return nil
 }
 
 func (f *FileStorage) Load(key string) ([]byte, error) {
 	// 在这里实现（模拟：返回固定数据）
-	return nil, nil
+	return []byte("Hello Go!"), nil
 }
 
 // TODO: 定义 DataService（依赖 Storage 接口）
 type DataService struct {
 	// 在这里定义字段
+	storage Storage
 }
 
 func NewDataService(storage Storage) *DataService {
 	// 在这里实现
-	return nil
+	return &DataService{
+		storage: storage,
+	}
 }
 
 func (d *DataService) SaveUser(userID string, data []byte) error {
 	// 在这里实现
 	// 提示：使用 storage.Save("user:"+userID, data)
+	d.storage.Save(userID, data)
 	return nil
 }
 
 func (d *DataService) LoadUser(userID string) ([]byte, error) {
 	// 在这里实现
-	return nil, nil
+	return d.storage.Load(userID)
 }
 
 func main() {

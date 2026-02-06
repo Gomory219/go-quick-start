@@ -61,7 +61,7 @@ func demonstrateErrorHandling() {
 	fmt.Printf("处理成功: %s\n", result)
 
 	// 对比 Java：
-	// Java 使用 try-catch：
+	// Java 使用 try-catch:
 	// try {
 	//     String result = processData("test");
 	//     System.out.println("处理成功: " + result);

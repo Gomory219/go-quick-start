@@ -84,18 +84,9 @@ func divide(a, b float64) (float64, error) {
 func demonstrateCustomError() {
 	fmt.Println("\n--- 自定义错误 ---")
 
-	// 定义自定义错误
-	type ValidationError struct {
-		Field   string
-		Message string
-	}
-
-	func (e *ValidationError) Error() string {
-		return fmt.Sprintf("验证失败 [%s]: %s", e.Field, e.Message)
-	}
-
 	// 使用自定义错误
-	err := &ValidationError{
+	var err error
+	err = &ValidationError{
 		Field:   "email",
 		Message: "邮箱格式不正确",
 	}

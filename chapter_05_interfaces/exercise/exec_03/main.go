@@ -1,6 +1,8 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+)
 
 // 练习3：类型断言
 
@@ -19,7 +21,18 @@ import "fmt"
 func formatValue(v interface{}) string {
 	// 在这里实现
 	// 提示：使用类型 switch
-	return ""
+	switch i := v.(type) {
+	case int:
+		return fmt.Sprintf("整数: %v", i)
+	case string:
+		return fmt.Sprintf("字符串: %v", i)
+	case bool:
+		return fmt.Sprintf("布尔: %v", i)
+	case []int:
+		return fmt.Sprintf("数组: %v", i)
+	default:
+		return fmt.Sprintf("未知类型: %T", i)
+	}
 }
 
 func main() {

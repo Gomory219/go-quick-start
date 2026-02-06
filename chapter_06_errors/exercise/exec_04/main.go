@@ -1,8 +1,8 @@
 package main
 
 import (
-	"errors"
 	"fmt"
+	"strconv"
 )
 
 // 练习4：错误传播
@@ -20,21 +20,29 @@ import (
 func parseNumber(str string) (int, error) {
 	// 在这里实现
 	// 提示：使用 strconv.Atoi，如果失败返回错误
-	return 0, nil
+	return strconv.Atoi(str)
 }
 
 // TODO: 实现 processNumber 函数
 // 提示：调用 parseNumber，如果出错，使用 fmt.Errorf("处理数字失败: %w", err)
 func processNumber(str string) (int, error) {
 	// 在这里实现
-	return 0, nil
+	num, err := parseNumber(str)
+	if err != nil {
+		err = fmt.Errorf("parse层处理数字失败：%w", err)
+	}
+	return num, err
 }
 
 // TODO: 实现 handleRequest 函数
 // 提示：调用 processNumber，如果出错，使用 fmt.Errorf("处理请求失败: %w", err)
 func handleRequest(str string) error {
 	// 在这里实现
-	return nil
+	_, err := processNumber(str)
+	if err != nil {
+		err = fmt.Errorf("process层处理请求失败：%w", err)
+	}
+	return err
 }
 
 func main() {

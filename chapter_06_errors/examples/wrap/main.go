@@ -75,16 +75,6 @@ func demonstrateErrorsIs() {
 func demonstrateErrorsAs() {
 	fmt.Println("\n--- errors.As ---")
 
-	// 定义自定义错误类型
-	type NotFoundError struct {
-		Resource string
-		ID       int
-	}
-
-	func (e *NotFoundError) Error() string {
-		return fmt.Sprintf("%s (ID: %d) 不存在", e.Resource, e.ID)
-	}
-
 	// 创建并包装错误
 	originalErr := &NotFoundError{Resource: "User", ID: 999}
 	wrappedErr := fmt.Errorf("处理失败: %w", originalErr)
@@ -95,4 +85,14 @@ func demonstrateErrorsAs() {
 		fmt.Printf("提取错误: Resource=%s, ID=%d\n",
 			notFoundErr.Resource, notFoundErr.ID)
 	}
+}
+
+// 定义自定义错误类型
+type NotFoundError struct {
+	Resource string
+	ID       int
+}
+
+func (e *NotFoundError) Error() string {
+	return fmt.Sprintf("%s (ID: %d) 不存在", e.Resource, e.ID)
 }

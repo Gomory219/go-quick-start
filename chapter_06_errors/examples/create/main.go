@@ -36,9 +36,9 @@ func demonstrateErrorsNew() {
 
 // 错误常量（推荐做法）
 var (
-	ErrNotFound          = errors.New("资源不存在")
-	ErrPermissionDenied  = errors.New("权限不足")
-	ErrInvalidInput      = errors.New("输入无效")
+	ErrNotFound         = errors.New("资源不存在")
+	ErrPermissionDenied = errors.New("权限不足")
+	ErrInvalidInput     = errors.New("输入无效")
 )
 
 // demonstrateFmtErrorf 演示 fmt.Errorf

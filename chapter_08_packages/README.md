@@ -196,7 +196,7 @@ myproject/
 │       └── main.go    // ✅ 可以访问 internal
 └── pkg/
     └── public/
-        └── utils.go   // ❌ 不能访问 internal
+        └── utils.go   // ✅ 可以访问 internal
 ```
 
 **规则：**
@@ -278,9 +278,9 @@ type Point struct {
     X, Y float64 // 首字母大写，导出字段
 }
 
-// 不导出类型（但字段可以导出，意义不大）
+// 不导出类型
 type point struct {
-    x, y float64
+    X, Y float64
 }
 
 // 导出函数
@@ -298,7 +298,9 @@ func normalize(x float64) float64 {
 
 // 导出方法
 func (p *Point) Distance(other *Point) float64 {
-    return math.Sqrt(p.X*p.X + p.Y*p.Y)
+    dx := p.X - other.X
+    dy := p.Y - other.Y
+    return math.Sqrt(dx*dx + dy*dy)
 }
 ```
 

@@ -21,13 +21,20 @@ var ErrUserNotFound = errors.New("用户不存在")
 // TODO: 实现 getUser 函数
 func getUser(userID int) (string, error) {
 	// 在这里实现
-	return "", nil
+	if userID == 999 {
+		return "", ErrUserNotFound
+	}
+	return "User", nil
 }
 
 // TODO: 实现 processUser 函数
 // 提示：使用 fmt.Errorf("...: %w", err) 包装错误
 func processUser(userID int) error {
 	// 在这里实现
+	_, error := getUser(userID)
+	if error != nil {
+		return fmt.Errorf("查找用户错误:%w", error)
+	}
 	return nil
 }
 

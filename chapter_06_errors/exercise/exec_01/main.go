@@ -3,6 +3,7 @@ package main
 import (
 	"errors"
 	"fmt"
+	"strings"
 )
 
 // 练习1：基本错误处理
@@ -19,6 +20,13 @@ import (
 // TODO: 实现 validateUser 函数
 func validateUser(name, email string) error {
 	// 在这里实现
+	if name == "" {
+		return errors.New("姓名不能为空")
+	} else if email == "" {
+		return errors.New("邮箱不能为空")
+	} else if !strings.Contains(email, "@") {
+		return errors.New("邮箱格式不正确")
+	}
 	return nil
 }
 

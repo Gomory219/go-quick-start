@@ -15,32 +15,6 @@ func main() {
 func demonstrateInterfaceComposition() {
 	fmt.Println("\n--- 接口组合 ---")
 
-	// 小接口：单一职责
-	type Reader interface {
-		Read([]byte) (int, error)
-	}
-
-	type Writer interface {
-		Write([]byte) (int, error)
-	}
-
-	type Closer interface {
-		Close() error
-	}
-
-	// 组合接口：通过嵌入小接口
-	type ReadWriter interface {
-		Reader
-		Writer
-	}
-
-	type ReadWriteCloser interface {
-		Reader
-		Writer
-		Closer
-	}
-
-	// 实现组合接口
 	file := &FileWithClose{name: "data.txt"}
 	var rwc ReadWriteCloser = file
 
@@ -55,6 +29,7 @@ func demonstrateInterfaceComposition() {
 	// 3. 不要定义大接口
 }
 
+// 小接口：单一职责
 // Reader 接口
 type Reader interface {
 	Read([]byte) (int, error)
@@ -70,6 +45,7 @@ type Closer interface {
 	Close() error
 }
 
+// 组合接口：通过嵌入小接口
 // ReadWriter 组合接口
 type ReadWriter interface {
 	Reader
@@ -88,6 +64,7 @@ type FileWithClose struct {
 	name string
 }
 
+// 实现组合接口
 func (f *FileWithClose) Read(data []byte) (int, error) {
 	fmt.Printf("从 %s 读取\n", f.name)
 	return len(data), nil
@@ -108,37 +85,6 @@ func (f *FileWithClose) Close() error {
 func demonstrateDependencyInjection() {
 	fmt.Println("\n--- 依赖注入 ---")
 
-	// 定义接口
-	type Logger interface {
-		Log(message string)
-	}
-
-	// 实现1：控制台日志
-	type ConsoleLogger struct{}
-
-	func (c ConsoleLogger) Log(message string) {
-		fmt.Printf("[控制台] %s\n", message)
-	}
-
-	// 实现2：文件日志
-	type FileLogger struct {
-		filename string
-	}
-
-	func (f FileLogger) Log(message string) {
-		fmt.Printf("[文件:%s] %s\n", f.filename, message)
-	}
-
-	// 服务依赖接口
-	type Service struct {
-		logger Logger  // 依赖接口
-	}
-
-	func (s Service) DoWork() {
-		s.logger.Log("开始工作")
-		s.logger.Log("完成工作")
-	}
-
 	// 注入不同的实现
 	service1 := Service{logger: ConsoleLogger{}}
 	service1.DoWork()
@@ -152,11 +98,13 @@ func demonstrateDependencyInjection() {
 	// 3. 灵活：可以切换实现
 }
 
+// 定义接口
 // Logger 接口
 type Logger interface {
 	Log(message string)
 }
 
+// 实现1：控制台日志
 // ConsoleLogger 控制台日志
 type ConsoleLogger struct{}
 
@@ -164,6 +112,7 @@ func (c ConsoleLogger) Log(message string) {
 	fmt.Printf("[控制台] %s\n", message)
 }
 
+// 实现2：文件日志
 // FileLogger 文件日志
 type FileLogger struct {
 	filename string
@@ -188,44 +137,9 @@ func (s Service) DoWork() {
 func demonstrateMocking() {
 	fmt.Println("\n--- Mock 对象 ---")
 
-	// 定义接口
-	type Database interface {
-		Query(sql string) ([]map[string]interface{}, error)
-	}
-
-	// Mock 实现（用于测试）
-	type MockDatabase struct {
-		results []map[string]interface{}
-	}
-
-	func (m MockDatabase) Query(sql string) ([]map[string]interface{}, error) {
-		fmt.Printf("Mock 查询: %s\n", sql)
-		return m.results, nil
-	}
-
-	// 真实实现
-	type RealDatabase struct {
-		connection string
-	}
-
-	func (r RealDatabase) Query(sql string) ([]map[string]interface{}, error) {
-		fmt.Printf("真实查询: %s\n", sql)
-		return nil, nil
-	}
-
-	// 业务逻辑依赖接口
-	type UserService struct {
-		db Database
-	}
-
-	func (u UserService) GetUsers() {
-		results, _ := u.db.Query("SELECT * FROM users")
-		fmt.Printf("获取到 %d 条记录\n", len(results))
-	}
-
 	// 测试时使用 Mock
 	mockDB := MockDatabase{
-		results: []map[string]interface{}{
+		results: []map[string]any{
 			{"id": 1, "name": "Alice"},
 			{"id": 2, "name": "Bob"},
 		},
@@ -239,21 +153,24 @@ func demonstrateMocking() {
 	service2.GetUsers()
 }
 
+// 定义接口
 // Database 接口
 type Database interface {
-	Query(sql string) ([]map[string]interface{}, error)
+	Query(sql string) ([]map[string]any, error)
 }
 
+// Mock 实现（用于测试）
 // MockDatabase Mock 实现
 type MockDatabase struct {
-	results []map[string]interface{}
+	results []map[string]any
 }
 
-func (m MockDatabase) Query(sql string) ([]map[string]interface{}, error) {
+func (m MockDatabase) Query(sql string) ([]map[string]any, error) {
 	fmt.Printf("Mock 查询: %s\n", sql)
 	return m.results, nil
 }
 
+// 真实实现
 // RealDatabase 真实实现
 type RealDatabase struct {
 	connection string
@@ -264,6 +181,7 @@ func (r RealDatabase) Query(sql string) ([]map[string]interface{}, error) {
 	return nil, nil
 }
 
+// 业务逻辑依赖接口
 // UserService 用户服务
 type UserService struct {
 	db Database

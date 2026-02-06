@@ -58,9 +58,9 @@ func processValue(v interface{}) {
 	case int:
 		fmt.Printf("整数: %d * 2 = %d\n", val, val*2)
 	case string:
-		fmt.Printf("字符串: 长度 = %d\n", val, len(val))
+		fmt.Printf("字符串: %v 长度 = %d\n", val, len(val))
 	case bool:
-		fmt.Printf("布尔: 取反 = %v\n", val, !val)
+		fmt.Printf("布尔: %v 取反 = %v\n", val, !val)
 	default:
 		fmt.Printf("未知类型: %T\n", val)
 	}
@@ -79,7 +79,7 @@ func demonstrateSafeAssertion() {
 	}
 
 	// 检查是否是 Buffer 类型
-	if buffer, ok := w.(*Buffer); ok {
+	if _, ok := w.(*Buffer); ok {
 		fmt.Printf("是 Buffer 类型\n")
 	} else {
 		fmt.Println("不是 Buffer 类型")
@@ -112,4 +112,28 @@ func divide(a, b float64) (float64, error) {
 		return 0, &DivisionError{Message: "除数不能为0"}
 	}
 	return a / b, nil
+}
+
+type Writer interface {
+	Write([]byte) (int, error)
+}
+
+type File struct {
+	name string
+}
+
+func (f *File) Write(data []byte) (int, error) {
+	fmt.Printf("写入文件 %s: %s\n", f.name, string(data))
+	return len(data), nil
+}
+
+// Buffer 缓冲区（也实现 Writer）
+type Buffer struct {
+	data []byte
+}
+
+func (b *Buffer) Write(data []byte) (int, error) {
+	b.data = append(b.data, data...)
+	fmt.Printf("写入缓冲区: %s\n", string(b.data))
+	return len(data), nil
 }
