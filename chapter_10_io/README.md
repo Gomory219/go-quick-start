@@ -25,6 +25,7 @@ type Reader interface {
 ```
 
 **使用规则：**
+
 - `Read` 方法最多读取 `len(p)` 字节
 - 返回 `n` 表示实际读取的字节数
 - 返回 `io.EOF` 表示没有更多数据可读
@@ -105,7 +106,6 @@ line, err := buf.ReadString('\n')
 ```go
 // 方式 1：写入全部内容
 err := os.WriteFile("file.txt", []byte("hello"), 0644)
-
 // 方式 2：打开文件后写入
 file, err := os.Create("file.txt")
 if err != nil {

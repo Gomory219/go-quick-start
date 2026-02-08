@@ -22,6 +22,7 @@ func main() {
 	demonstrateBufferedLen()
 	demonstrateProducerConsumer()
 	demonstrateBufferedVsUnbuffered()
+	demonstrateRateLimiting()
 }
 
 // 演示基本的有缓冲 channel

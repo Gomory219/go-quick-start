@@ -80,6 +80,7 @@ func demonstrateChannelClose() {
 			ch <- i
 			fmt.Printf("发送: %d\n", i)
 		}
+		// time.Sleep(1000 * time.Millisecond)
 		close(ch)
 		fmt.Println("Channel 已关闭")
 	}()
@@ -199,7 +200,7 @@ func demonstrateFanOutFanIn() {
 		jobs <- j
 	}
 	close(jobs)
-
+	// time.Sleep(2000 * time.Millisecond)
 	// 收集结果
 	for r := 1; r <= 5; r++ {
 		result := <-results
